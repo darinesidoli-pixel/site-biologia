@@ -1,0 +1,694 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+   <meta charset="UTF-8">
+   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+   <title>Portal Interativo da Água</title>
+   <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+   <style>
+       :root {
+           --primary: #0284c7;
+           --secondary: #38bdf8;
+           --dark: #0f172a;
+           --light: #f8fafc;
+           --accent: #0d9488;
+           --card-bg: #ffffff;
+       }
+
+
+       * {
+           margin: 0;
+           padding: 0;
+           box-sizing: border-box;
+           font-family: 'Poppins', sans-serif;
+       }
+
+
+       body {
+           background-color: var(--light);
+           color: var(--dark);
+           line-height: 1.7;
+       }
+
+
+       header {
+           background: linear-gradient(135deg, var(--primary), var(--secondary));
+           color: white;
+           text-align: center;
+           padding: 4rem 1rem 3rem 1rem;
+           box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+       }
+
+
+       header h1 {
+           font-size: 2.8rem;
+           margin-bottom: 0.5rem;
+           animation: fadeInDown 1s ease;
+       }
+
+
+       header p {
+           font-size: 1.1rem;
+           opacity: 0.95;
+           max-width: 600px;
+           margin: 0 auto 1.5rem auto;
+           animation: fadeInUp 1s ease;
+       }
+
+
+       /* Barra de Pesquisa Estilizada */
+       .search-container {
+           max-width: 500px;
+           margin: 0 auto;
+           position: relative;
+       }
+
+
+       .search-container input {
+           width: 100%;
+           padding: 0.8rem 1.2rem;
+           border-radius: 50px;
+           border: none;
+           font-size: 1rem;
+           box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+           outline: none;
+           color: var(--dark);
+       }
+
+
+       .container {
+           max-width: 1100px;
+           margin: 3rem auto;
+           padding: 0 1.5rem;
+       }
+
+
+       #home-view h2 {
+           text-align: center;
+           margin-bottom: 2rem;
+           color: var(--primary);
+           font-size: 2rem;
+       }
+
+
+       .topics-grid {
+           display: grid;
+           grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+           gap: 1.5rem;
+       }
+
+
+       .topic-card {
+           background: var(--card-bg);
+           border-radius: 12px;
+           box-shadow: 0 6px 15px rgba(0,0,0,0.05);
+           cursor: pointer;
+           overflow: hidden;
+           transition: all 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
+           border-left: 5px solid var(--primary);
+           display: flex;
+           flex-direction: column;
+       }
+
+
+       .topic-card:hover {
+           transform: translateY(-8px) scale(1.02);
+           box-shadow: 0 12px 25px rgba(2, 132, 199, 0.2);
+           background-color: #f0fdf4;
+           border-left-color: var(--accent);
+       }
+
+
+       /* Imagem miniatura do Card */
+       .card-img {
+           width: 100%;
+           height: 140px;
+           object-fit: cover;
+           transition: transform 0.5s ease;
+       }
+
+
+       .topic-card:hover .card-img {
+           transform: scale(1.08);
+       }
+
+
+       .card-content {
+           padding: 1.2rem;
+           text-align: left;
+       }
+
+
+       .topic-card h3 {
+           color: var(--dark);
+           font-size: 1.1rem;
+           margin-bottom: 0.3rem;
+       }
+
+
+       .topic-card p {
+           font-size: 0.85rem;
+           color: #64748b;
+       }
+
+
+       /* Páginas Internas */
+       .page-view {
+           display: none;
+           background: white;
+           padding: 2.5rem;
+           border-radius: 16px;
+           box-shadow: 0 8px 30px rgba(0,0,0,0.08);
+           animation: fadeIn 0.6s ease;
+       }
+
+
+       .page-view.active {
+           display: block;
+       }
+
+
+       .back-btn {
+           background-color: var(--dark);
+           color: white;
+           border: none;
+           padding: 0.7rem 1.5rem;
+           border-radius: 8px;
+           cursor: pointer;
+           font-weight: 600;
+           margin-bottom: 2rem;
+           transition: background 0.3s, transform 0.2s;
+           display: inline-flex;
+           align-items: center;
+           gap: 0.5rem;
+       }
+
+
+       .back-btn:hover {
+           background-color: var(--primary);
+           transform: translateX(-5px);
+       }
+
+
+       .page-content h2 {
+           color: var(--primary);
+           margin-bottom: 1.5rem;
+           font-size: 2.2rem;
+           border-bottom: 3px solid var(--secondary);
+           padding-bottom: 0.5rem;
+       }
+
+
+       .page-content p {
+           margin-bottom: 1.2rem;
+           font-size: 1.05rem;
+           color: #334155;
+       }
+
+
+       .img-container {
+           margin: 2rem 0;
+           text-align: center;
+           overflow: hidden;
+           border-radius: 12px;
+           box-shadow: 0 6px 15px rgba(0,0,0,0.1);
+       }
+
+
+       .img-container img {
+           width: 100%;
+           max-height: 400px;
+           object-fit: cover;
+           transition: transform 0.6s ease;
+       }
+
+
+       .img-container:hover img {
+           transform: scale(1.05);
+       }
+
+
+       footer {
+           background-color: var(--dark);
+           color: white;
+           text-align: center;
+           padding: 2.5rem;
+           margin-top: 4rem;
+       }
+
+
+       footer p {
+           opacity: 0.8;
+           font-size: 0.95rem;
+       }
+
+
+       @keyframes fadeIn {
+           from { opacity: 0; transform: translateY(15px); }
+           to { opacity: 1; transform: translateY(0); }
+       }
+
+
+       @keyframes fadeInDown {
+           from { opacity: 0; transform: translateY(-20px); }
+           to { opacity: 1; transform: translateY(0); }
+       }
+
+
+       @keyframes fadeInUp {
+           from { opacity: 0; transform: translateY(20px); }
+           to { opacity: 1; transform: translateY(0); }
+       }
+   </style>
+</head>
+<body>
+
+
+   <header>
+       <h1>Portal Interativo da Água</h1>
+       <p>Explore os tópicos abaixo para mergulhar no conhecimento sobre o recurso mais precioso do planeta.</p>
+       <div class="search-container">
+           <input type="text" id="searchInput" placeholder="Pesquisar tópico..." onkeyup="filterTopics()">
+       </div>
+   </header>
+
+
+   <div class="container">
+
+
+       <!-- TELA INICIAL COM IMAGENS NOS CARDS -->
+       <div id="home-view">
+           <h2>Escolha um Tópico para Explorar:</h2>
+           <div class="topics-grid" id="topicsGrid">
+              
+               <div class="topic-card" onclick="showPage('formula')" data-title="fórmula da água h2o">
+                   <img src="https://static.mundoeducacao.uol.com.br/mundoeducacao/conteudo_legenda/ee3e7e0e8d1fe6e204dcac0462fcb067.jpg" alt="Fórmula da Água" class="card-img">
+                   <div class="card-content">
+                       <h3>Fórmula da Água</h3>
+                       <p>Conheça a estrutura molecular H₂O.</p>
+                   </div>
+               </div>
+
+
+               <div class="topic-card" onclick="showPage('propriedades')" data-title="propriedades físicas e químicas densidade">
+                   <img src="https://images.unsplash.com/photo-1518837695005-2083093ee35b?auto=format&fit=crop&w=400&q=80" alt="Propriedades" class="card-img">
+                   <div class="card-content">
+                       <h3>Propriedades Físicas e Químicas</h3>
+                       <p>Densidade, solvente universal e polaridade.</p>
+                   </div>
+               </div>
+
+
+               <div class="topic-card" onclick="showPage('distribuicao')" data-title="distribuição da água terrestre doce salgada">
+                   <img src="https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&w=400&q=80" alt="Distribuição" class="card-img">
+                   <div class="card-content">
+                       <h3>Distribuição da Água Terrestre</h3>
+                       <p>Onde está localizada a água doce e salgada.</p>
+                   </div>
+               </div>
+
+
+               <div class="topic-card" onclick="showPage('ciclo')" data-title="ciclo da água hidrológico natureza">
+                   <img src="https://images.unsplash.com/photo-1534274988757-a28bf1a57c17?auto=format&fit=crop&w=400&q=80" alt="Ciclo da Água" class="card-img">
+                   <div class="card-content">
+                       <h3>Ciclo da Água</h3>
+                       <p>O movimento contínuo da água na natureza.</p>
+                   </div>
+               </div>
+
+
+               <div class="topic-card" onclick="showPage('uso')" data-title="uso da água agricultura indústria">
+                   <img src="https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=400&q=80" alt="Uso da Água" class="card-img">
+                   <div class="card-content">
+                       <h3>Uso da Água</h3>
+                       <p>Como a água é utilizada na agricultura e indústria.</p>
+                   </div>
+               </div>
+
+
+               <div class="topic-card" onclick="showPage('desperdicio')" data-title="desperdício da água vazamentos">
+                   <img src="https://medeage.com.br/images/economia_agua.jpg" alt="Desperdício" class="card-img">
+                   <div class="card-content">
+                       <h3>Desperdício da Água</h3>
+                       <p>Principais vilões e perdas do recurso.</p>
+                   </div>
+               </div>
+
+
+               <div class="topic-card" onclick="showPage('economia')" data-title="formas de economizar poupar água">
+                   <img src="https://images.unsplash.com/photo-1584622650111-993a426fbf0a?auto=format&fit=crop&w=900&q=80" alt="Economia" class="card-img">
+                   <div class="card-content">
+                       <h3>Formas de Economizar</h3>
+                       <p>Atitudes diárias para poupar água.</p>
+                   </div>
+               </div>
+
+
+               <div class="topic-card" onclick="showPage('ph')" data-title="ph da água acidez basicidade">
+                   <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSRsuSSJl6J3sPNJsipEdUAyD0liVoVYUUhCOJehUdORotWeNUQ56U5yYQ4&s=10" alt="pH da Água" class="card-img">
+                   <div class="card-content">
+                       <h3>pH da Água</h3>
+                       <p>Acidez, neutralidade e basicidade do líquido.</p>
+                   </div>
+               </div>
+
+
+               <div class="topic-card" onclick="showPage('tratamento')" data-title="tratamento da água purificação eta">
+                   <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRv9Wd8C5TK6_ZOZcvKOHU9IfUf2NHni-Jq-MYjs7X56H7frpHrC8g0ozem&s=10" alt="Tratamento" class="card-img">
+                   <div class="card-content">
+                       <h3>Tratamento da Água</h3>
+                       <p>Processos de purificação para consumo.</p>
+                   </div>
+               </div>
+
+
+               <div class="topic-card" onclick="showPage('imp-tratamento')" data-title="importância do tratamento saúde pública">
+                   <img src="https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?auto=format&fit=crop&w=400&q=80" alt="Importância do Tratamento" class="card-img">
+                   <div class="card-content">
+                       <h3>Importância do Tratamento</h3>
+                       <p>Prevenção de doenças e saúde pública.</p>
+                   </div>
+               </div>
+
+
+               <div class="topic-card" onclick="showPage('corpo')" data-title="importância no corpo humano regulação térmica">
+                   <img src="https://images.unsplash.com/photo-1559839734-2b71ea197ec2?auto=format&fit=crop&w=400&q=80" alt="Corpo Humano" class="card-img">
+                   <div class="card-content">
+                       <h3>Importância no Corpo Humano</h3>
+                       <p>Regulação térmica e metabolismo celular.</p>
+                   </div>
+               </div>
+
+
+               <div class="topic-card" onclick="showPage('poluicao')" data-title="causas da poluição esgoto agrotóxicos">
+                   <img src="https://images.unsplash.com/photo-1618477461853-cf6ed80faba5?auto=format&fit=crop&w=400&q=80" alt="Poluição" class="card-img">
+                   <div class="card-content">
+                       <h3>Causas da Poluição</h3>
+                       <p>Esgoto, agrotóxicos e resíduos industriais.</p>
+                   </div>
+               </div>
+
+
+               <div class="topic-card" onclick="showPage('solucoes')" data-title="soluções para a poluição etes leis">
+                   <img src="https://alfakit.com.br/wp-content/uploads/2025/07/monitoramento-da-qualidade-da-agua-por-que-e-vital.jpg.webp" alt="Soluções" class="card-img">
+                   <div class="card-content">
+                       <h3>Soluções para a Poluição</h3>
+                       <p>ETEs, leis rigorosas e despoluição.</p>
+                   </div>
+               </div>
+
+
+               <div class="topic-card" onclick="showPage('clima')" data-title="mudanças climáticas e distribuição aquecimento global">
+                   <img src="https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=400&q=80" alt="Mudanças Climáticas" class="card-img">
+                   <div class="card-content">
+                       <h3>Mudanças Climáticas e Distribuição</h3>
+                       <p>Impacto do clima nas reservas hídricas.</p>
+                   </div>
+               </div>
+
+
+               <div class="topic-card" onclick="showPage('ods')" data-title="ods água ods 6 onu">
+                   <img src="https://images.unsplash.com/photo-1573164713988-8665fc963095?auto=format&fit=crop&w=400&q=80" alt="ODS 6" class="card-img">
+                   <div class="card-content">
+                       <h3>ODS (Água - ODS 6)</h3>
+                       <p>Metas da ONU para saneamento e água limpa.</p>
+                   </div>
+               </div>
+
+
+               <div class="topic-card" onclick="showPage('consumo')" data-title="consumo responsável pegada hídrica">
+                   <img src="https://images.unsplash.com/photo-1509099836639-18ba1795216d?auto=format&fit=crop&w=400&q=80" alt="Consumo Responsável" class="card-img">
+                   <div class="card-content">
+                       <h3>Consumo Responsável</h3>
+                       <p>Pegada hídrica e escolhas conscientes.</p>
+                   </div>
+               </div>
+
+
+           </div>
+       </div>
+
+
+       <!-- PÁGINAS INTERNAS -->
+       <div id="page-formula" class="page-view">
+           <button class="back-btn" onclick="goHome()">← Voltar aos Tópicos</button>
+           <div class="page-content">
+               <h2>Fórmula da Água</h2>
+               <p>A água é uma substância química essencial composta por ligações covalentes entre hidrogênio e oxigênio. Sua fórmula molecular universal é <strong>H₂O</strong>.</p>
+               <div class="img-container">
+                   <img src="https://static.mundoeducacao.uol.com.br/mundoeducacao/conteudo_legenda/ee3e7e0e8d1fe6e204dcac0462fcb067.jpg" alt="Molécula e Gotas de Água">
+               </div>
+               <p>Cada molécula possui dois átomos de hidrogênio unidos a um átomo de oxigênio em um formato angular, o que confere à molécula características únicas de atração e coesão.</p>
+           </div>
+       </div>
+
+
+       <div id="page-propriedades" class="page-view">
+           <button class="back-btn" onclick="goHome()">← Voltar aos Tópicos</button>
+           <div class="page-content">
+               <h2>Propriedades Físicas e Químicas</h2>
+               <p>A água apresenta propriedades extraordinárias que sustentam a vida na Terra:</p>
+               <div class="img-container">
+                   <img src="https://images.unsplash.com/photo-1518837695005-2083093ee35b?auto=format&fit=crop&w=900&q=80" alt="Propriedades Físicas da Água">
+               </div>
+               <p><strong>Físicas:</strong> Alto calor específico (ajuda a regular a temperatura do planeta), densidade anômala do gelo (o gelo flutua na água líquida) e coesão elevada (tensão superficial).</p>
+               <p><strong>Químicas:</strong> É considerada o <strong>solvente universal</strong> devido à sua polaridade, dissolvendo a maior parte das substâncias polares e iônicas necessárias para reações biológicas.</p>
+           </div>
+       </div>
+
+
+       <div id="page-distribuicao" class="page-view">
+           <button class="back-btn" onclick="goHome()">← Voltar aos Tópicos</button>
+           <div class="page-content">
+               <h2>Distribuição da Água Terrestre</h2>
+               <p>Embora a Terra seja chamada de "Planeta Azul", a maior parte de sua água não está disponível para consumo humano direto.</p>
+               <div class="img-container">
+                   <img src="https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&w=900&q=80" alt="Planeta Terra visto do espaço">
+               </div>
+               <p>Cerca de <strong>97,5%</strong> da água do planeta é salgada (nos oceanos). Apenas <strong>2,5%</strong> é água doce, sendo que a maior parte dela encontra-se presa em geleiras polares ou em lençóis subterrâneos profundos, restando menos de 1% acessível em rios e lagos.</p>
+           </div>
+       </div>
+
+
+       <div id="page-ciclo" class="page-view">
+           <button class="back-btn" onclick="goHome()">← Voltar aos Tópicos</button>
+           <div class="page-content">
+               <h2>Ciclo da Água (Hidrológico)</h2>
+               <p>O ciclo da água é o processo contínuo de circulação da água na Terra, impulsionado pelo calor do sol.</p>
+               <div class="img-container">
+                   <img src="https://images.unsplash.com/photo-1534274988757-a28bf1a57c17?auto=format&fit=crop&w=900&q=80" alt="Ciclo da água na natureza">
+               </div>
+               <p>Envolve as etapas de <strong>evaporação</strong> (dos oceanos e lagos) e <strong>transpiração</strong> (das plantas), que sobem para a atmosfera formando nuvens (<strong>condensação</strong>), culminando na chuva ou neve (<strong>precipitação</strong>) que alimenta os rios e o solo (<strong>infiltração</strong>).</p>
+           </div>
+       </div>
+
+
+       <div id="page-uso" class="page-view">
+           <button class="back-btn" onclick="goHome()">← Voltar aos Tópicos</button>
+           <div class="page-content">
+               <h2>Uso da Água no Mundo</h2>
+               <p>A água é indispensável para as atividades econômicas e sociais globais.</p>
+               <div class="img-container">
+                   <img src="https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=900&q=80" alt="Uso da água na agricultura">
+               </div>
+               <p>O setor que mais consome água no mundo é a <strong>agricultura e irrigação</strong> (cerca de 70%), seguido pelos processos <strong>industriais</strong> (20%) e pelo <strong>consumo doméstico e urbano</strong> (10%).</p>
+           </div>
+       </div>
+
+
+       <div id="page-desperdicio" class="page-view">
+           <button class="back-btn" onclick="goHome()">← Voltar aos Tópicos</button>
+           <div class="page-content">
+               <h2>Desperdício da Água</h2>
+               <p>O desperdício de água potável é um dos grandes desafios ambientais e urbanos da atualidade.</p>
+               <div class="img-container">
+                   <img src="https://images.unsplash.com/photo-1584622650111-993a426fbf0a?auto=format&fit=crop&w=900&q=80" alt="Torneira pingando e desperdício">
+               </div>
+               <p>Vazamentos em tubulações públicas e residenciais, uso de mangueiras para lavar calçadas e carros, banhos prolongados e descargas desreguladas respondem por milhões de litros de água tratada perdidos diariamente.</p>
+           </div>
+       </div>
+
+
+       <div id="page-economia" class="page-view">
+           <button class="back-btn" onclick="goHome()">← Voltar aos Tópicos</button>
+           <div class="page-content">
+               <h2>Formas de Economizar Água</h2>
+               <p>Pequenas atitudes individuais geram grandes impactos na preservação dos recursos hídricos.</p>
+               <div class="img-container">
+                   <img src="https://medeage.com.br/images/economia_agua.jpg" alt="Práticas sustentáveis de economia de água">
+               </div>
+               <p>Dicas práticas: fechar a torneira ao escovar os dentes ou barbear, reduzir o tempo de banho, consertar vazamentos rapidamente, varrer calçadas em vez de usar mangueiras e reutilizar a água da máquina de lavar.</p>
+           </div>
+       </div>
+
+
+       <div id="page-ph" class="page-view">
+           <button class="back-btn" onclick="goHome()">← Voltar aos Tópicos</button>
+           <div class="page-content">
+               <h2>pH da Água</h2>
+               <p>O pH (Potencial Hidrogeniônico) indica o grau de acidez ou alcalinidade da água numa escala de 0 a 14.</p>
+               <div class="img-container">
+                   <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSRsuSSJl6J3sPNJsipEdUAyD0liVoVYUUhCOJehUdORotWeNUQ56U5yYQ4&s=10" alt="Análise de qualidade da água">
+               </div>
+               <p>A água pura e ideal possui pH 7 (<strong>neutro</strong>). Para o consumo humano seguro e potável, as normas de saúde exigem que o pH esteja em uma faixa equilibrada, geralmente entre 6,0 e 9,5, evitando corrosão de tubulações ou danos à saúde.</p>
+           </div>
+       </div>
+
+
+       <div id="page-tratamento" class="page-view">
+           <button class="back-btn" onclick="goHome()">← Voltar aos Tópicos</button>
+           <div class="page-content">
+               <h2>Tratamento da Água</h2>
+               <p>O tratamento transforma a água bruta de mananciais em água própria para o consumo humano.</p>
+               <div class="img-container">
+                   <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRv9Wd8C5TK6_ZOZcvKOHU9IfUf2NHni-Jq-MYjs7X56H7frpHrC8g0ozem&s=10" alt="Estação de tratamento de água">
+               </div>
+               <p>As principais etapas nas Estações de Tratamento (ETAs) incluem: <strong>Coagulação</strong>, <strong>Floculação</strong>, <strong>Decantação</strong>, <strong>Filtração</strong>, <strong>Desinfecção (Cloração)</strong> e <strong>Fluoretação</strong>.</p>
+           </div>
+       </div>
+
+
+       <div id="page-imp-tratamento" class="page-view">
+           <button class="back-btn" onclick="goHome()">← Voltar aos Tópicos</button>
+           <div class="page-content">
+               <h2>Qual a Importância do Tratamento da Água?</h2>
+               <p>O saneamento e o tratamento correto da água são pilares fundamentais para a saúde pública.</p>
+               <div class="img-container">
+                   <img src="https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?auto=format&fit=crop&w=900&q=80" alt="Saúde e qualidade da água">
+               </div>
+               <p>Tratar a água elimina bactérias, vírus, parasitas e substâncias tóxicas, prevenindo a transmissão de doenças graves como cólera, febre tifoide, leptospirose e parasitoses intestinais.</p>
+           </div>
+       </div>
+
+
+       <div id="page-corpo" class="page-view">
+           <button class="back-btn" onclick="goHome()">← Voltar aos Tópicos</button>
+           <div class="page-content">
+               <h2>Importância da Água no Corpo Humano</h2>
+               <p>O corpo de um adulto humano é composto por cerca de <strong>60% de água</strong>.</p>
+               <div class="img-container">
+                   <img src="https://images.unsplash.com/photo-1559839734-2b71ea197ec2?auto=format&fit=crop&w=900&q=80" alt="Hidratação e saúde humana">
+               </div>
+               <p>A água atua no transporte de nutrientes e oxigênio pelas células, regula a temperatura corporal através do suor, lubrifica articulações e órgãos, e auxilia os rins na eliminação de toxinas e resíduos metabólicos.</p>
+           </div>
+       </div>
+
+
+       <div id="page-poluicao" class="page-view">
+           <button class="back-btn" onclick="goHome()">← Voltar aos Tópicos</button>
+           <div class="page-content">
+               <h2>Causas da Poluição da Água</h2>
+               <p>A poluição hídrica compromete ecossistemas inteiros e a disponibilidade de recursos.</p>
+               <div class="img-container">
+                   <img src="https://images.unsplash.com/photo-1618477461853-cf6ed80faba5?auto=format&fit=crop&w=900&q=80" alt="Poluição plástica e industrial na água">
+               </div>
+               <p>Dentre as principais causas estão o despejo de esgoto doméstico e industrial sem tratamento prévio, o uso intensivo de fertilizantes e agrotóxicos na agricultura (que contaminam lençóis freáticos) e o descarte de plásticos nos oceanos.</p>
+           </div>
+       </div>
+
+
+       <div id="page-solucoes" class="page-view">
+           <button class="back-btn" onclick="goHome()">← Voltar aos Tópicos</button>
+           <div class="page-content">
+               <h2>Soluções e Tratamento para a Poluição</h2>
+               <p>Combater a poluição da água exige investimentos em infraestrutura e fiscalização ambiental.</p>
+               <div class="img-container">
+                   <img src="https://alfakit.com.br/wp-content/uploads/2025/07/monitoramento-da-qualidade-da-agua-por-que-e-vital.jpg.webp" alt="Preservação e despoluição de rios">
+               </div>
+               <p>Soluções essenciais incluem a construção e ampliação de Estações de Tratamento de Esgoto (ETEs), práticas de agricultura regenerativa, leis severas para indústrias poluidoras e campanhas comunitárias de limpeza de praias e rios.</p>
+           </div>
+       </div>
+
+
+       <div id="page-clima" class="page-view">
+           <button class="back-btn" onclick="goHome()">← Voltar aos Tópicos</button>
+           <div class="page-content">
+               <h2>Mudanças Climáticas e a Distribuição Hídrica</h2>
+               <p>O aquecimento global afeta diretamente o ciclo hidrológico do planeta.</p>
+               <div class="img-container">
+                   <img src="https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=900&q=80" alt="Impacto climático e seca">
+               </div>
+               <p>As mudanças climáticas intensificam extremos meteorológicos: geram secas severas e prolongadas em algumas regiões (afetando o abastecimento) e tempestades repentinas e enchentes catastróficas em outras.</p>
+           </div>
+       </div>
+
+
+       <div id="page-ods" class="page-view">
+           <button class="back-btn" onclick="goHome()">← Voltar aos Tópicos</button>
+           <div class="page-content">
+               <h2>Objetivos de Desenvolvimento Sustentável (ODS 6)</h2>
+               <p>A Organização das Nações Unidas (ONU) estabeleceu metas globais para o setor de águas.</p>
+               <div class="img-container">
+                   <img src="https://images.unsplash.com/photo-1573164713988-8665fc963095?auto=format&fit=crop&w=900&q=80" alt="Desenvolvimento sustentável e comunidade">
+               </div>
+               <p>O <strong>ODS 6</strong> visa assegurar a disponibilidade e a gestão sustentável da água potável e do saneamento básico para todos até 2030, combatendo a escassez hídrica global.</p>
+           </div>
+       </div>
+
+
+       <div id="page-consumo" class="page-view">
+           <button class="back-btn" onclick="goHome()">← Voltar aos Tópicos</button>
+           <div class="page-content">
+               <h2>Consumo Responsável da Água</h2>
+               <p>O consumo responsável vai muito além da torneira da pia: envolve a <strong>pegada hídrica</strong>.</p>
+               <div class="img-container">
+                   <img src="https://images.unsplash.com/photo-1509099836639-18ba1795216d?auto=format&fit=crop&w=900&q=80" alt="Consumo consciente e sustentabilidade">
+               </div>
+               <p>Isso significa ter consciência sobre a quantidade de água utilizada na fabricação de produtos que consumimos no dia a dia (como roupas, alimentos e eletrônicos), optando por marcas sustentáveis e reduzindo o desperdício.</p>
+           </div>
+       </div>
+
+
+   </div>
+
+
+   <footer>
+       <p>&copy; 2026 - Portal Educativo da Água | Desenvolvido para Conscientização Ambiental.</p>
+   </footer>
+
+
+   <script>
+       function showPage(pageId) {
+           document.getElementById('home-view').style.display = 'none';
+          
+           const pages = document.querySelectorAll('.page-view');
+           pages.forEach(page => page.classList.remove('active'));
+          
+           const targetPage = document.getElementById('page-' + pageId);
+           if (targetPage) {
+               targetPage.classList.add('active');
+               window.scrollTo({ top: 0, behavior: 'smooth' });
+           }
+       }
+
+
+       function goHome() {
+           const pages = document.querySelectorAll('.page-view');
+           pages.forEach(page => page.classList.remove('active'));
+          
+           document.getElementById('home-view').style.display = 'block';
+           window.scrollTo({ top: 0, behavior: 'smooth' });
+       }
+
+
+       function filterTopics() {
+           const input = document.getElementById('searchInput').value.toLowerCase();
+           const cards = document.querySelectorAll('.topic-card');
+
+
+           cards.forEach(card => {
+               const title = card.getAttribute('data-title').toLowerCase();
+               const text = card.textContent.toLowerCase();
+               if (title.includes(input) || text.includes(input)) {
+                   card.style.display = "flex";
+               } else {
+                   card.style.display = "none";
+               }
+           });
+       }
+   </script>
+
+
+</body>
+</html>
+
